@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\Documents\\GIK299_Objektorienterad_Programmering\\projekt_grupp30\\CykelService\\CykelService.csproj": {}
+    "C:\\Users\\nawro\\Documents\\objektorienterad\\CykelService\\projekt_grupp30\\CykelService\\CykelService.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\Documents\\GIK299_Objektorienterad_Programmering\\projekt_grupp30\\CykelService\\CykelService.csproj": {
+    "C:\\Users\\nawro\\Documents\\objektorienterad\\CykelService\\projekt_grupp30\\CykelService\\CykelService.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Documents\\GIK299_Objektorienterad_Programmering\\projekt_grupp30\\CykelService\\CykelService.csproj",
+        "projectUniqueName": "C:\\Users\\nawro\\Documents\\objektorienterad\\CykelService\\projekt_grupp30\\CykelService\\CykelService.csproj",
         "projectName": "CykelService",
-        "projectPath": "C:\\Users\\User\\Documents\\GIK299_Objektorienterad_Programmering\\projekt_grupp30\\CykelService\\CykelService.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Documents\\GIK299_Objektorienterad_Programmering\\projekt_grupp30\\CykelService\\obj\\",
+        "projectPath": "C:\\Users\\nawro\\Documents\\objektorienterad\\CykelService\\projekt_grupp30\\CykelService\\CykelService.csproj",
+        "packagesPath": "C:\\Users\\nawro\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\nawro\\Documents\\objektorienterad\\CykelService\\projekt_grupp30\\CykelService\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\nawro\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

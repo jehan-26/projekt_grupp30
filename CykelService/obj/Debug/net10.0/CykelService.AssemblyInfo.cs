@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CykelService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b3556f65b1995832520b5027bfc61b5784cedef8")]
 [assembly: System.Reflection.AssemblyProductAttribute("CykelService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CykelService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
