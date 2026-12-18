@@ -1,0 +1,14 @@
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\bin\Debug\net10.0\CykelService.exe
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\bin\Debug\net10.0\CykelService.deps.json
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\bin\Debug\net10.0\CykelService.runtimeconfig.json
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\bin\Debug\net10.0\CykelService.dll
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\bin\Debug\net10.0\CykelService.pdb
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\CykelService.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\CykelService.AssemblyInfoInputs.cache
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\CykelService.AssemblyInfo.cs
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\CykelService.csproj.CoreCompileInputs.cache
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\CykelService.dll
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\refint\CykelService.dll
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\CykelService.pdb
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\CykelService.genruntimeconfig.cache
+C:\Users\User\Documents\GIK299_Objektorienterad_Programmering\projekt_grupp30\CykelService\obj\Debug\net10.0\ref\CykelService.dll
