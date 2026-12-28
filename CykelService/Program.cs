@@ -10,46 +10,99 @@ class Program
 
     private static void ShowCustomerMenu()
     {
-        Console.WriteLine("Välkommen till CykelService!");
-        Console.WriteLine("1. Boka service");
-        Console.WriteLine("0. Avsluta");
-        Console.Write("Välj ett alternativ: ");
+        List<Inventoryltem> testServices = new List<Inventoryltem>();
+        testServices.Add(new Inventoryltem(2002, "StandardService", "Tjänst", "st", 1400m, 0, 60));
 
-        string? choice = Console.ReadLine();
-        switch (choice)
+        while (true)
         {
-            case "1":
-                List<Inventoryltem> testServices = new List<Inventoryltem>();
-                testServices.Add(new Inventoryltem(2002, "StandardService", "Tjänst", "st", 1400m, 0, 60));
-                BookService(testServices);
-                break;
-            case "0":
-                return;
-            default:
-                Console.WriteLine("Ogiltigt val.");
-                break;
+            Console.WriteLine("Välkommen till CykelService!");
+            Console.WriteLine("1. Boka service");
+            Console.WriteLine("2. Sök lediga tider");
+            Console.WriteLine("0. Avsluta");
+            Console.Write("Välj ett alternativ: ");
+
+            string? choice = Console.ReadLine();
+            switch (choice)
+            {
+                case "1":
+                    BookService(testServices);
+                    break;
+                case "2":
+                    SearchAvailableTimes(testServices);
+                    break;
+                case "0":
+                case null:
+                    return;
+                default:
+                    Console.WriteLine("Ogiltigt val.");
+                    break;
+            }
         }
     }
 
-    private static void BookService(List<Inventoryltem> services)
+    private static Inventoryltem? SelectService(List<Inventoryltem> services)
     {
         Console.WriteLine("Tillgängliga tjänster:");
-
         foreach (Inventoryltem service in services)
         {
             Console.WriteLine($"{service.ArticleNumber}. {service.Name} - {service.Price} kr - {service.Duration} min");
-         }
+        }
         Console.Write("Ange artikelnummer: ");
         if (!int.TryParse(Console.ReadLine(), out int articleNumber))
         {
             Console.WriteLine("Ogiltigt artikelnummer.");
-            return;
+            return null;
         }
 
         Inventoryltem? selectedService = services.Find(item => item.ArticleNumber == articleNumber);
         if (selectedService == null)
         {
             Console.WriteLine("Tjänsten finns inte.");
+        }
+
+        return selectedService;
+    }
+
+    private static void SearchAvailableTimes(List<Inventoryltem> services)
+    {
+        Inventoryltem? selectedService = SelectService(services);
+        if (selectedService == null)
+        {
+            return;
+        }
+        Console.Write("Ange startdatum (yyyy-MM-dd):");
+        if (!DateTime.TryParse(Console.ReadLine(), out DateTime startDate))
+        {
+            Console.WriteLine("Ogiltigt datum.");
+            return;
+        }
+        Console.Write("Ange slutdatum (yyy-MM-dd).");
+        if (!DateTime.TryParse(Console.ReadLine(), out DateTime endDate) || endDate.Date < startDate.Date)
+        {
+            Console.WriteLine("Ogiltigt slutdatum.");
+            return;
+        }
+
+        List < DateTime > availableTimes = manager.FindAvailableTimes(startDate, endDate, selectedService.Duration);
+        if (availableTimes.Count == 0)
+        {
+            Console.WriteLine("Inga lediga tider.");
+            return;
+        }
+
+        Console.WriteLine("Lediga tider:");
+            
+            foreach (DateTime time in availableTimes)
+            {
+                Console.WriteLine($"{time:yyyy-MM-dd HH:mm}");
+            }
+        
+    }
+    private static void BookService(List<Inventoryltem> services)
+    {
+        Inventoryltem? selectedService = SelectService(services);
+        if (selectedService == null)
+        {
             return;
         }
 
