@@ -3,7 +3,7 @@ namespace CykelService;
 public class BookingManager
 {
     private List<Booking> Bookings = new List<Booking>();
-
+    private int nextBookingld = 1;
     public bool IsTimeAvailable(DateTime startTime, int duration)
     {
         if (startTime.DayOfWeek == DayOfWeek.Saturday || startTime.DayOfWeek == DayOfWeek.Sunday)
@@ -43,7 +43,23 @@ public class BookingManager
         {
             return false;
         }
+        booking.Bookingld = nextBookingld++;
         Bookings.Add(booking);
         return true;
+    }
+
+    public List<DateTime> FindAvailableTimes(DateTime startDate, DateTime endDate, int duration)
+    {
+        List<DateTime> availableTimes = new List<DateTime>();
+        
+        for (DateTime day = startDate.Date; day <= endDate.Date; day = day.AddDays(1))
+        for (DateTime time = day.AddHours(8); time < day.AddHours(17); time = time.AddMinutes(30))
+        {
+            if (IsTimeAvailable(time, duration))
+            {
+                availableTimes.Add(time);
+            }
+        }
+        return availableTimes;
     }
 }
