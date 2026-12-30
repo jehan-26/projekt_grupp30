@@ -18,6 +18,7 @@ class Program
             Console.WriteLine("Välkommen till CykelService!");
             Console.WriteLine("1. Boka service");
             Console.WriteLine("2. Sök lediga tider");
+            Console.WriteLine("3. Mekanikerinloggning");
             Console.WriteLine("0. Avsluta");
             Console.Write("Välj ett alternativ: ");
 
@@ -30,6 +31,9 @@ class Program
                 case "2":
                     SearchAvailableTimes(testServices);
                     break;
+                case "3":
+                    MechanicLogin(testServices);
+                    break;
                 case "0":
                 case null:
                     return;
@@ -40,6 +44,69 @@ class Program
         }
     }
 
+    private static void MechanicLogin(List<Inventoryltem> testServices)
+    {
+        Console.Write("Ange lösenord: ");
+        string? password = Console.ReadLine();
+
+        if (password == "1234")
+        {
+            Console.WriteLine("Inloggning lyckades!");
+            ShowMechanicMenu(testServices);
+        }
+        else
+        {
+            Console.WriteLine("Fel lösenord!");
+        }
+    }
+
+    private static void ShowMechanicMenu(List<Inventoryltem> testServices)
+    {
+        while (true)
+        {
+            Console.WriteLine("Mekanikermeny");
+            Console.WriteLine("1. Visa bokningar");
+            Console.WriteLine("2. Visa lediga tider");
+            Console.WriteLine("0. Tillbaka till kundmenyn");
+            Console.Write("Välj ett alternativ: ");
+
+            string? choice = Console.ReadLine();
+            switch (choice)
+            {
+                case "1":
+                    ShowBookings();
+                    break;
+                case "2":
+                    SearchAvailableTimes(testServices);
+                    break;
+                case "0":
+                case null:
+                        return;
+                default:
+                    Console.WriteLine("Ogiltigt val.");
+                    break;
+            }
+        }
+    }
+
+    private static void ShowBookings()
+    {
+        List<Booking> bookings = manager.GetBookings();
+
+        if (bookings.Count == 0)
+        {
+            Console.WriteLine("Inga bokningar finns.");
+            return;
+        }
+
+        foreach (Booking booking in bookings)
+        {
+            Console.WriteLine($"Bokningsnummer: {booking.Bookingld}");
+            Console.WriteLine($"Tid: {booking.StartTime}");
+            Console.WriteLine($"Tjänst: {booking.Service.Name}");
+            Console.WriteLine();
+        }
+    }
     private static Inventoryltem? SelectService(List<Inventoryltem> services)
     {
         Console.WriteLine("Tillgängliga tjänster:");
