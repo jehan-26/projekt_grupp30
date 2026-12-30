@@ -62,4 +62,9 @@ public class BookingManager
         }
         return availableTimes;
     }
+
+    public List<Booking> GetBookings()
+    {
+        return new List<Booking>(Bookings);
+    }
 }
