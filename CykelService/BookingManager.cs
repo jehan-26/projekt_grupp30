@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace CykelService;
 
 public class BookingManager
@@ -66,5 +68,38 @@ public class BookingManager
     public List<Booking> GetBookings()
     {
         return new List<Booking>(Bookings);
+    }
+
+    public bool RemoveBooking(int bookingld)
+    {
+        Booking? booking = Bookings.Find(b => b.Bookingld == bookingld);
+        if (booking == null)
+        {
+            return false;
+        }
+
+        Bookings.Remove(booking);
+        return true;
+    }
+
+    public bool UpdateBooking(int bookingld, DateTime newStartTime)
+    {
+        Booking? booking = Bookings.Find(b => b.Bookingld == bookingld);
+        if (booking == null)
+        {
+            return false;
+        }
+
+        Bookings.Remove(booking);
+        if (!IsTimeAvailable(newStartTime, booking.Service.Duration))
+        {
+            Bookings.Add(booking);
+            return false;
+        }
+
+        booking.StartTime = newStartTime;
+        Bookings.Add(booking);
+
+        return true;
     }
 }

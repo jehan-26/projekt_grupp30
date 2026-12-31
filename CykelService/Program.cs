@@ -67,6 +67,9 @@ class Program
             Console.WriteLine("Mekanikermeny");
             Console.WriteLine("1. Visa bokningar");
             Console.WriteLine("2. Visa lediga tider");
+            Console.WriteLine("3. Lägg till bokning");
+            Console.WriteLine("4. Ändra bokning");
+            Console.WriteLine("5. Ta bort bokning");
             Console.WriteLine("0. Tillbaka till kundmenyn");
             Console.Write("Välj ett alternativ: ");
 
@@ -79,6 +82,15 @@ class Program
                 case "2":
                     SearchAvailableTimes(testServices);
                     break;
+                case "3":
+                    BookService(testServices);
+                    break;
+                case "4":
+                    EditBooking();
+                    break;
+                case "5":
+                    DeleteBooking();
+                    break;
                 case "0":
                 case null:
                         return;
@@ -89,13 +101,57 @@ class Program
         }
     }
 
+    private static void DeleteBooking()
+    {
+        Console.Write("Ange bokningsnummer: ");
+        if (!int.TryParse(Console.ReadLine(), out int bookingld))
+        {
+            Console.WriteLine("Ogiltigt bokningsnummer.");
+            return;
+        }
+
+        if (manager.RemoveBooking(bookingld))
+        {
+            Console.WriteLine("Bokningen har tagit bort.");
+        }
+        else
+        {
+                Console.WriteLine("Bokningen hittades inte.");
+        }
+    }
+
+    private static void EditBooking()
+    {
+        Console.Write("Ange bokingsnummer: ");
+        if (!int.TryParse(Console.ReadLine(), out int bookingld))
+        {
+            Console.WriteLine("Ogiltigt bokningsnummer.");
+            return;
+        }
+        Console.Write("Ange ny tid (yyyy-mm-dd hh:mm): ");
+        if (!DateTime.TryParse(Console.ReadLine(), out DateTime newstartTime))
+        {
+            Console.WriteLine("Ogiltigt datum eller tid.");
+            return;
+        }
+
+        if (manager.UpdateBooking(bookingld, newstartTime))
+        {
+            Console.WriteLine("Bokningen har ändrats.");
+        }
+        else
+        {
+            Console.WriteLine("Bokningen hittades inte eller tiden är upptagen eller ogiltig.");
+        }
+    }
     private static void ShowBookings()
     {
-        List<Booking> bookings = manager.GetBookings();
+        List<Booking> bookings = manager.GetBookings()
+            .FindAll(b => b.StartTime.Date == DateTime.Today);
 
         if (bookings.Count == 0)
         {
-            Console.WriteLine("Inga bokningar finns.");
+            Console.WriteLine("Inga bokningar idag.");
             return;
         }
 
@@ -104,6 +160,8 @@ class Program
             Console.WriteLine($"Bokningsnummer: {booking.Bookingld}");
             Console.WriteLine($"Tid: {booking.StartTime}");
             Console.WriteLine($"Tjänst: {booking.Service.Name}");
+            Console.WriteLine($"Kundens namn: {booking.Customer.Name}");
+            Console.WriteLine($"Cykelmodell: {booking.Bicycle.Model}");
             Console.WriteLine();
         }
     }
